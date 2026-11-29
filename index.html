@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Varun Teja Puram</title>
+<meta name="description" content="Varun Teja Puram, Assistant Professor of Computer Science at Middle Tennessee State University. Quantum reservoir computing, quantum machine learning and quantum algorithms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#15203A; --muted:#55607A; --line:#D9DEE8;
+  --accent:#1F5BD6; --accent-soft:#E3EBFB; --signal:#C26A12;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0E1424; --surface:#151D31; --ink:#E6EAF3; --muted:#9AA5BD; --line:#26304A;
+  --accent:#7FA7FF; --accent-soft:#1C2A4D; --signal:#F0A653; color-scheme:dark}}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{font-family:var(--display);font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.links a:hover{color:var(--accent)}
+@media (max-width:640px){.brand{display:none}.links{gap:16px}}
+
+/* hero */
+header.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-block:72px 56px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:14px 0 18px;text-wrap:balance}
+.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0}
+.lede strong{color:var(--ink);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font-family:var(--body);font-weight:500;font-size:15px;padding:10px 18px;border-radius:6px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.reservoir{position:relative;min-width:0;margin:0}
+.reservoir canvas{width:100%;aspect-ratio:5/4;max-width:100%;display:block}
+.reservoir figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.reservoir figcaption .in{color:var(--signal)}
+.reservoir figcaption .out{color:var(--accent)}
+@media (max-width:820px){header.hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:44px 32px}}
+
+/* sections */
+section{border-top:1px solid var(--line)}
+section .wrap{display:grid;grid-template-columns:180px minmax(0,1fr);gap:40px;padding-block:64px}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:8px}
+.label b{display:block;color:var(--accent);font-weight:500;margin-bottom:4px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.4vw,34px);line-height:1.15;letter-spacing:-.015em;margin:0 0 20px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 6px}
+.prose{max-width:68ch}
+.prose p{margin:0 0 1em}
+@media (max-width:760px){section .wrap{grid-template-columns:1fr;gap:12px;padding-block:44px}}
+
+/* QRC */
+.pipeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:28px 0}
+.pipeline div{background:var(--surface);padding:18px 18px 20px}
+.pipeline .k{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pipeline h3{margin-top:6px;font-size:17px}
+.pipeline p{margin:0;font-size:15px;color:var(--muted);line-height:1.55}
+@media (max-width:640px){.pipeline{grid-template-columns:1fr}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 28px;padding:0;list-style:none}
+.facts li{border-top:2px solid var(--accent);padding-top:10px}
+.facts .n{font-family:var(--display);font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.facts .d{font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+@media (max-width:560px){.facts{grid-template-columns:1fr;gap:16px}}
+.paperlink{font-family:var(--mono);font-size:14px}
+
+/* recruiting */
+.join{background:var(--accent-soft)}
+.join .card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:8px}
+.join ul{margin:0;padding-left:1.1em}
+.join li{margin-bottom:6px}
+.mailbox{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.mailbox code{font-family:var(--mono);font-size:15px;user-select:all;word-break:break-all}
+.copy{font-family:var(--mono);font-size:12.5px;padding:6px 10px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+@media (max-width:640px){.join .card{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl li:first-child{padding-top:0}
+.tl .when{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.tl .org{color:var(--muted);font-size:15px;margin-bottom:6px}
+.tl p{margin:0;font-size:15.5px}
+@media (max-width:560px){.tl li{grid-template-columns:1fr;gap:4px}}
+
+/* publications */
+.pubgroup{margin-bottom:36px}
+.pubgroup h3{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px}
+.pubs .t{font-weight:600;line-height:1.4}
+.pubs .a{font-size:14.5px;color:var(--muted);grid-column:1}
+.pubs .a b{color:var(--ink);font-weight:600}
+.pubs .v{font-size:14.5px;font-style:italic;grid-column:1}
+.pubs .y{font-family:var(--mono);font-size:13px;color:var(--muted);grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+.pubs .tag{font-family:var(--mono);font-style:normal;font-size:11.5px;padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px;white-space:nowrap}
+
+/* teaching / misc */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.plain{margin:0;padding-left:1.1em}
+.plain li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:13px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;background:var(--surface)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Varun Teja Puram</a>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#join">Join my team</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Assistant Professor · Computer Science · MTSU</div>
+      <h1>Varun Teja Puram</h1>
+      <p class="lede">I build quantum machine learning methods that run on today's noisy hardware. My current focus is <strong>quantum reservoir computing</strong> for forecasting real-world time series, along with the theory of measurement-based reservoirs and quantum circuit compilation.</p>
+      <div class="cta">
+        <a class="btn primary" href="#join">Prospective students</a>
+        <a class="btn" href="#publications">Publications</a>
+      </div>
+    </div>
+    <figure class="reservoir" aria-label="Animated sketch of a quantum reservoir: a time series enters on the left, drives a network of coupled qubits, and a trained readout produces a forecast on the right.">
+      <canvas id="res" width="600" height="480"></canvas>
+      <figcaption><span class="in">input series u(t)</span><span>fixed qubit reservoir</span><span class="out">readout ŷ(t+1)</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="research">
+  <div class="wrap">
+    <div class="label"><b>Current focus</b>Research</div>
+    <div class="prose">
+      <h2>Quantum reservoir computing for time-series forecasting</h2>
+      <p>Most quantum machine learning models ask a quantum computer to be trained: thousands of parameter updates, each one fighting hardware noise. Quantum reservoir computing (QRC) takes a different route. The quantum system is left fixed. A time series is encoded into it step by step, the qubits evolve and entangle, and their measured outputs form a rich, nonlinear record of the signal's history. Only a lightweight classical readout is trained on top.</p>
+      <p>Because nothing inside the circuit is optimized, QRC avoids barren plateaus and long training loops, and it makes use of the natural complexity of quantum dynamics instead of trying to suppress it. That makes it one of the most practical paths to useful quantum machine learning on current devices.</p>
+
+      <div class="pipeline">
+        <div><span class="k">Encode</span><h3>Signal in</h3><p>Each time step of the series is loaded into the circuit as rotation angles.</p></div>
+        <div><span class="k">Evolve</span><h3>Fixed reservoir</h3><p>Coupled qubits mix past and present inputs into a high-dimensional state.</p></div>
+        <div><span class="k">Read out</span><h3>Train only the readout</h3><p>Measured features feed kernel ridge regression to predict the next values.</p></div>
+      </div>
+
+      <h3>Forecasting energy demand at utility scale</h3>
+      <p>As a Quantum Solutions Launchpad Research Fellow with The Wiser, working with E.ON, I developed a QRC architecture that uses repeated measurements so one reservoir can forecast several correlated time series in parallel. We ran it on IBM quantum hardware with up to 156 qubits, used kernel ridge regression on the quantum features, and applied gate twirling and readout-error calibration to keep results stable across hardware runs. We also paired variational quantum circuits with transformer models in a hybrid quantum–deep learning pipeline for adaptive demand forecasting.</p>
+      <ul class="facts">
+        <li><div class="n">156</div><div class="d">physical qubits on real IBM hardware</div></li>
+        <li><div class="n">&lt;20%</div><div class="d">average relative forecast error</div></li>
+        <li><div class="n">Multi-output</div><div class="d">parallel forecasts from one reservoir</div></li>
+      </ul>
+      <p class="paperlink">Preprint: <a href="https://arxiv.org/abs/2605.24252" target="_blank" rel="noopener">Hybrid Quantum-Classical Machine Learning Algorithms for Multi-Output Time-Series Forecasting at Utility Scale (arXiv:2605.24252)</a></p>
+
+      <h3 style="margin-top:32px">Wildfire forecasting with half-ancilla reservoirs</h3>
+      <p>California agencies have to decide where to stage crews days before a fire grows, using data that are scattered across agencies, short and dominated by rare extreme days. That is a setting where data-hungry deep learning struggles and a reservoir, which trains only a linear readout, fits well. With Tanusha Katepalli I built <b>CA-FireWx</b>, a daily dataset for three California regions (2023–2025) linking 125,081 NASA VIIRS fire detections, 37 weather stations and 890 CAL FIRE incidents. We then proposed a half-ancilla QRC in which each measured ancilla serves two data qubits instead of one, and derived its Kraus operators to show that the shared readout captures coherence between the pair.</p>
+      <ul class="facts">
+        <li><div class="n">12%</div><div class="d">better than persistence on next-day fire activity</div></li>
+        <li><div class="n">0.602</div><div class="d">AUPRC, best 3-day detection of significant fire days</div></li>
+        <li><div class="n">2 : 1</div><div class="d">data qubits per ancilla, half the usual readout cost</div></li>
+      </ul>
+      <p>In simulation the quantum reservoir matched a classical echo state network of the same size, and we found that finite sampling, not gate noise, is the main barrier to running it on hardware. The next step is a run on IBM devices.</p>
+
+      <h3 style="margin-top:32px">How many ancillas does a reservoir need?</h3>
+      <p>Repeated-measurement QRC processes a whole time series in one circuit by measuring and resetting ancilla qubits mid-circuit. Existing designs give every system qubit its own ancilla, doubling the qubit count. I am developing a theory for the general case of <i>n</i> system qubits and <i>m</i> ≤ <i>n</i> ancillas, with exact results on readout gain versus coherence, an information-capacity ceiling of 2<sup><i>m</i></sup> − 1, how measurement back-action limits memory, and the capacity a finite shot budget can reach. With realistic shot counts the gains level off near <i>m</i> ≈ <i>n</i>/2, which points to cheaper hardware layouts.</p>
+
+      <h3 style="margin-top:32px">Where my team is heading</h3>
+      <p>At MTSU I am building a research program around three questions. How much memory and nonlinearity can a noisy quantum reservoir actually provide, and can hardware noise be turned into a resource? Which real datasets in energy, insurance and health show a measurable benefit over classical baselines? And how should quantum feature maps be combined with modern deep learning?</p>
+      <h3 style="margin-top:28px">Other directions</h3>
+      <ul class="plain">
+        <li><b>Quantum ML for fraud detection.</b> At American Family Insurance I built first- and second-order quantum kNN models in Cirq; the second-order Mahalanobis variant reached 95% accuracy on claims data, about 6% above the classical baselines.</li>
+        <li><b>Commutation-aware qubit routing.</b> Production routers such as Qiskit's SABRE follow a circuit's fixed gate order even when gates commute. I study routing over the commutation order, with correctness and termination guarantees, and a way to hand the chosen order to any standard router. For QAOA circuits compiled for IBM Sherbrooke and Fez calibrations it raises estimated success probability over a compute-matched baseline with about 20% fewer two-qubit gates.</li>
+        <li><b>Quantum methods for biomedicine.</b> At Cleveland Clinic I worked on variational algorithms for protein structure prediction and error mitigation for quantum vector-symbolic architectures.</li>
+        <li><b>Quantum algorithms and circuits.</b> My PhD work built quantum circuits from classical models: finite-state and push-down automata, block encodings of non-unitary matrices, and algebraic circuit optimization.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap">
+    <div class="label"><b>Now recruiting</b>Join my team</div>
+    <div class="prose" style="max-width:none">
+      <h2>I am taking Master's and PhD students</h2>
+      <p style="max-width:68ch">My team at Middle Tennessee State University is looking for motivated Master's and PhD students who want to work on quantum machine learning, quantum reservoir computing and quantum algorithms. You do not need prior quantum experience. You do need curiosity, steady effort and a willingness to learn some linear algebra.</p>
+      <div class="card">
+        <div>
+          <h3>Good fit if you have</h3>
+          <ul>
+            <li>Solid programming in Python</li>
+            <li>Comfort with linear algebra and probability</li>
+            <li>Interest in machine learning or physics-inspired computing</li>
+            <li>Bonus: Qiskit, Cirq, PyTorch or time-series modeling</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you will do</h3>
+          <ul>
+            <li>Design and run experiments on real quantum hardware</li>
+            <li>Work on applied problems with industry and clinical partners</li>
+            <li>Write and present papers at quantum computing venues</li>
+            <li>Get one-on-one mentoring toward research or industry careers</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:24px;max-width:68ch"><b>How to apply:</b> email me your CV, unofficial transcripts and a short paragraph on which research direction interests you and why. Please put <i>Prospective student</i> in the subject line.</p>
+      <div class="mailbox">
+        <code id="email">varun.puram@mtsu.edu</code>
+        <button class="copy" id="copyBtn" type="button">Copy email</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="label"><b>Peer-reviewed</b>Publications</div>
+    <div>
+      <h2>Publications</h2>
+      <div class="pubgroup">
+        <h3>Latest · 2026</h3>
+        <ol class="pubs">
+          <li><span class="t">Half-Ancilla Quantum Reservoir Computing for Wildfire Forecasting</span><span class="y">2026</span>
+            <span class="a"><b>Varun Teja Puram</b>, Tanusha Katepalli</span>
+            <span class="v">Q-STRIDE Workshop, IEEE International Conference on Big Data (BigData 2026) <span class="tag">accepted</span></span></li>
+          <li><span class="t">Quantum Reservoir Computing for Classification of Schizophrenia-Model Mice: A Pilot Study</span><span class="y">2026</span>
+            <span class="a">Johnson et al., with <b>Varun Teja Puram</b></span>
+            <span class="v">Q-STRIDE Workshop, IEEE International Conference on Big Data (BigData 2026) <span class="tag">accepted</span></span></li>
+        </ol>
+      </div>
+      <div class="pubgroup">
+        <h3>Journal articles</h3>
+        <ol class="pubs">
+          <li><span class="t">Quantum Circuits from Non-Unitary Sparse Binary Matrices</span><span class="y"></span>
+            <span class="a">Geetha Karuppasamy, <b>Varun Puram</b>, K. M. George, Johnson P. Thomas</span>
+            <span class="v">Scientific Reports</span></li>
+          <li><span class="t"><a href="https://doi.org/10.3390/electronics13224531" target="_blank" rel="noopener">Quantum Representation for Deterministic Push-Down Automata</a></span><span class="y">2024</span>
+            <span class="a"><b>Varun Teja Puram</b>, K. M. George, Johnson P. Thomas</span>
+            <span class="v">Electronics, 13(22), 4531</span></li>
+        </ol>
+      </div>
+      <div class="pubgroup">
+        <h3>Conference papers</h3>
+        <ol class="pubs">
+          <li><span class="t">Block Encoding of Non-unitary Matrices into Quantum Framework</span><span class="y"></span>
+            <span class="a"><b>Varun Puram</b>, K. M. George, Johnson P. Thomas</span>
+            <span class="v">IEEE International Conference on Quantum Control, Computing, and Learning</span></li>
+          <li><span class="t">Representation of a Basic Data Structure in Quantum Computing</span><span class="y">2025</span>
+            <span class="a"><b>Varun Puram</b>, K. M. George, Johnson P. Thomas</span>
+            <span class="v">Future of Information and Communication Conference (FICC)</span></li>
+          <li><span class="t">Quantum Implementation of Finite State Automata</span><span class="y">2025</span>
+            <span class="a"><b>Varun Puram</b>, Geetha Karuppasamy, K. M. George, Johnson P. Thomas</span>
+            <span class="v">Computing Conference</span></li>
+          <li><span class="t">Amplifying Block Encoded Quantum Operations with Grover Iterations</span><span class="y">2025</span>
+            <span class="a">Nishitha Reddy Vennkanagari, <b>Varun Puram</b>, Johnson P. Thomas</span>
+            <span class="v">SCSQ <span class="tag">accepted</span></span></li>
+          <li><span class="t">Optimizing Quantum Circuits Using Algebraic Expressions</span><span class="y">2024</span>
+            <span class="a"><b>Varun Puram</b>, Geetha Karuppasamy, Johnson P. Thomas</span>
+            <span class="v">International Conference on Computational Science (ICCS), Springer LNCS vol. 14837</span></li>
+          <li><span class="t">Optimizing Depth of Quantum Circuits for Generating GHZ States</span><span class="y">2024</span>
+            <span class="a">Nishitha Reddy Vennkanagari, <b>Varun Puram</b>, Johnson P. Thomas</span>
+            <span class="v">3rd International Conference on Emergent Quantum Technologies, IEEE</span></li>
+          <li><span class="t">Algorithm to Build Quantum Circuit from Classical Description of DFSM</span><span class="y">2022</span>
+            <span class="a"><b>Varun Puram</b>, Dingyi Kang, K. M. George, Johnson P. Thomas</span>
+            <span class="v">IEEE International Conference on Quantum Computing and Engineering (QCE '22)</span></li>
+        </ol>
+      </div>
+      <p style="font-size:15px;color:var(--muted)">Full list including preprints: <a href="https://dblp.org/pid/334/2629.html" target="_blank" rel="noopener">dblp</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="label"><b>Positions</b>Experience</div>
+    <div>
+      <h2>Experience</h2>
+      <ol class="tl">
+        <li><span class="when">2026 – now</span><div><h3>Assistant Professor, Computer Science</h3><div class="org">Middle Tennessee State University · Murfreesboro, TN</div><p>Teaching undergraduate and graduate courses including quantum computing, and leading a research program in quantum machine learning and quantum algorithms.</p></div></li>
+        <li><span class="when">Jan – Jul 2026</span><div><h3>Quantum Computing Postdoctoral Researcher</h3><div class="org">Cleveland Clinic Research · Cleveland, OH</div><p>Quantum algorithms for drug discovery and protein structure prediction, benchmarked against classical baselines with clinicians and computational scientists.</p></div></li>
+        <li><span class="when">2025</span><div><h3>Quantum Computing Research Scientist Intern</h3><div class="org">American Family Insurance · Madison, WI</div><p>Quantum kNN for real-time insurance fraud detection, and an LLM-agent tool that helps agents compare insurance quotes.</p></div></li>
+        <li><span class="when">2024 – 2025</span><div><h3>Quantum Solutions Launchpad Research Fellow</h3><div class="org">The Wiser, with E.ON · Washington, DC</div><p>Quantum reservoir computing and hybrid quantum–deep learning models for smart-grid energy forecasting on real hardware.</p></div></li>
+        <li><span class="when">2024</span><div><h3>Graduate Research Assistant, Physics</h3><div class="org">Oklahoma State University · funded by the US Department of Defense</div><p>MELVIN, an algorithm that autonomously designs quantum experiments, including high-dimensional GHZ states.</p></div></li>
+        <li><span class="when">2020 – 2022</span><div><h3>Graduate Research Assistant, Computer Science</h3><div class="org">Oklahoma State University · funded by USDA</div><p>Led a team of four building a research database and web platform for agricultural scientists.</p></div></li>
+      </ol>
+      <h3 style="margin-top:36px">Education</h3>
+      <ol class="tl">
+        <li><span class="when">2025</span><div><h3>PhD, Computer Science</h3><div class="org">Oklahoma State University</div></div></li>
+        <li><span class="when">2021</span><div><h3>MS, Computer Science</h3><div class="org">Oklahoma State University</div></div></li>
+        <li><span class="when">2019</span><div><h3>BS, Computer Science</h3><div class="org">Jawaharlal Nehru University</div></div></li>
+      </ol>
+      <h3 style="margin-top:36px">Honors</h3>
+      <ul class="plain">
+        <li>Outstanding Scholar Award, Oklahoma State University (2024)</li>
+        <li>Outstanding Research Award, Oklahoma State University (2023)</li>
+        <li>Outstanding Leadership Award, Oklahoma State University (2022)</li>
+        <li>Computer Science Representative, Graduate Student Government (2022–2024)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="label"><b>Classroom</b>Teaching &amp; service</div>
+    <div>
+      <h2>Teaching and mentoring</h2>
+      <h3>Currently teaching at MTSU</h3>
+      <ol class="tl" style="margin-bottom:36px">
+        <li><span class="when">Fall 2026</span><div><h3>Introduction to Artificial Intelligence (CSCI 4350/5350)</h3><p>Search, logical agents and inference, machine learning and reinforcement learning, with a semester-long team project in which students build an AI system that learns from feedback.</p></div></li>
+        <li><span class="when">Fall 2026</span><div><h3>Computer Science I (CSCI 1170)</h3><p>Problem solving, core programming concepts and good coding habits for students starting their CS degree.</p></div></li>
+        <li><span class="when">Spring 2027</span><div><h3>Selected Topics in AI: Quantum AI (CSCI 6350)</h3><p>A new graduate course on hybrid quantum-classical models, quantum kernels and how quantum and classical approaches compare on the same problem.</p></div></li>
+        <li><span class="when">Spring 2027</span><div><h3>Selected Topics in Software Engineering: Quantum Software Engineering (CSCI 6700)</h3><p>A new graduate course on carrying software engineering practice over to programs that run partly on quantum computers.</p></div></li>
+      </ol>
+      <div class="two">
+        <div>
+          <h3>Earlier, at Oklahoma State</h3>
+          <ul class="plain">
+            <li>Formal Language Theory (primary instructor, Summer 2022)</li>
+            <li>Quantum Computing Basics</li>
+            <li>Artificial Intelligence</li>
+            <li>Data Structures and Algorithm Analysis I &amp; II</li>
+            <li>Theoretical Foundations of Computing</li>
+            <li>Numerical Methods for Digital Computers</li>
+            <li>Organization of Programming Languages</li>
+            <li>CS1 in Java and Python (OKSTATE TRIO)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mentoring and service</h3>
+          <ul class="plain">
+            <li>Advised 15+ Master's students on research projects and careers</li>
+            <li>Reviewer for <i>Scientific Reports</i> and <i>Quantum Reports</i></li>
+            <li>Reviewer for computer science and quantum information conferences</li>
+          </ul>
+          <h3 style="margin-top:24px">Tools I teach with</h3>
+          <ul class="chips">
+            <li>Qiskit</li><li>Cirq</li><li>TensorFlow Quantum</li><li>PyTorch</li><li>IBM Quantum</li><li>Azure Quantum</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="label"><b>Get in touch</b>Contact</div>
+    <div class="prose">
+      <h2>Contact</h2>
+      <p>Department of Computer Science<br>Middle Tennessee State University<br>Murfreesboro, Tennessee</p>
+      <p>Email: <a href="mailto:varun.puram@mtsu.edu" style="font-family:var(--mono)">varun.puram@mtsu.edu</a></p>
+      <p>Students, collaborators and industry partners interested in quantum machine learning are welcome to write.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Varun Teja Puram</span><span>Quantum machine learning · MTSU</span></div>
+</footer>
+
+<script>
+(function(){
+  // copy email
+  var btn=document.getElementById('copyBtn');
+  btn.addEventListener('click',function(){
+    var t=document.getElementById('email').textContent;
+    function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1600)}
+    function fallback(){var r=document.createRange();r.selectNodeContents(document.getElementById('email'));var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press Ctrl+C'}
+    try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+  });
+
+  // reservoir animation
+  var c=document.getElementById('res'),x=c.getContext('2d');
+  var W=600,H=480,dpr=Math.min(window.devicePixelRatio||1,2);
+  c.width=W*dpr;c.height=H*dpr;x.scale(dpr,dpr);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tok(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  var N=10,nodes=[],cx=300,cy=240;
+  for(var i=0;i<N;i++){var a=i/N*Math.PI*2+0.3;var r=i%2?88:128;nodes.push({x:cx+Math.cos(a)*r*1.05,y:cy+Math.sin(a)*r,p:Math.random()*6})}
+  var edges=[];
+  for(var i=0;i<N;i++){for(var j=i+1;j<N;j++){var d=Math.hypot(nodes[i].x-nodes[j].x,nodes[i].y-nodes[j].y);if(d<130)edges.push([i,j,Math.random()*6])}}
+  function sig(t){return Math.sin(t*1.3)*0.55+Math.sin(t*2.9+1)*0.25+Math.sin(t*0.5)*0.2}
+  function frame(ts){
+    var t=ts/1000,acc=tok('--accent'),sg=tok('--signal'),ln=tok('--line'),mu=tok('--muted');
+    x.clearRect(0,0,W,H);
+    x.strokeStyle=sg;x.lineWidth=2;x.beginPath();
+    for(var k=0;k<=130;k++){var px=10+k,py=cy+sig(t-(130-k)*0.03)*44;k?x.lineTo(px,py):x.moveTo(px,py)}
+    x.stroke();
+    var u=sig(t);
+    x.lineWidth=1;
+    [0,9,8].forEach(function(n){x.strokeStyle=sg;x.globalAlpha=.35+.3*Math.abs(u);x.beginPath();x.moveTo(140,cy+u*44);x.lineTo(nodes[n].x,nodes[n].y);x.stroke()});
+    x.globalAlpha=1;
+    edges.forEach(function(e){var a=nodes[e[0]],b=nodes[e[1]];var s=.15+.45*(0.5+0.5*Math.sin(t*1.7+e[2]+u*2));x.strokeStyle=acc;x.globalAlpha=s;x.lineWidth=1.2;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()});
+    x.globalAlpha=1;
+    nodes.forEach(function(n){
+      var ph=t*1.5+n.p+u*1.5;
+      x.fillStyle=tok('--surface');x.strokeStyle=ln;x.lineWidth=1.5;
+      x.beginPath();x.arc(n.x,n.y,13,0,Math.PI*2);x.fill();x.stroke();
+      x.strokeStyle=acc;x.lineWidth=2;x.beginPath();x.moveTo(n.x,n.y);x.lineTo(n.x+Math.cos(ph)*10,n.y+Math.sin(ph*0.8)*10);x.stroke();
+      x.fillStyle=acc;x.beginPath();x.arc(n.x+Math.cos(ph)*10,n.y+Math.sin(ph*0.8)*10,2.4,0,Math.PI*2);x.fill();
+    });
+    [3,4,5].forEach(function(n){x.strokeStyle=acc;x.globalAlpha=.4;x.lineWidth=1;x.beginPath();x.moveTo(nodes[n].x,nodes[n].y);x.lineTo(460,cy+sig(t+0.6)*44);x.stroke()});
+    x.globalAlpha=1;
+    x.strokeStyle=acc;x.lineWidth=2;x.beginPath();
+    for(var k=0;k<=110;k++){var px=460+k,py=cy+sig(t+0.6-k*0.03)*44;k?x.lineTo(px,py):x.moveTo(px,py)}
+    x.stroke();
+    x.fillStyle=mu;x.font='12px "IBM Plex Mono", monospace';
+    x.fillText('|ψ⟩',cx-12,cy+5);
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
